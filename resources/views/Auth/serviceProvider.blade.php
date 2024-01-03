@@ -17,7 +17,9 @@
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700">
 
 	<link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css">
+	
 	<link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/style.css" rel="stylesheet" type="text/css" />
 	
 </head>
 
@@ -48,7 +50,7 @@
 									<div class="row">
 										<div class="col-md-6">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
-												<input type="text" placeholder="Name" name="name" value="{{ old('name') }}" autocomplete="off" class="form-control bg-transparent">
+												<input type="text" placeholder="Name" name="name" value="{{ old('name') }}" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('name'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('name') }}</div>
@@ -57,7 +59,7 @@
 										</div>
 										<div class="col-md-6">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
-												<input type="text" placeholder="Email" name="email" value="{{ old('email') }}" autocomplete="off" class="form-control bg-transparent">
+												<input type="email" placeholder="Email" name="email" value="{{ old('email') }}" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('email'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('email') }}</div>
@@ -71,7 +73,7 @@
 											<div class="fv-row mb-8 fv-plugins-icon-container" data-kt-password-meter="true">
 												<div class="mb-1">
 													<div class="position-relative mb-3">
-														<input class="form-control bg-transparent" type="password" value="{{ old('password') }}" placeholder="Password" name="password" autocomplete="off">
+														<input class="form-control bg-transparent white-placeholder" type="password" value="{{ old('password') }}" placeholder="Password" name="password" autocomplete="off">
 														<span class="btn btn-sm btn-icon position-absolute translate-middle top-50 end-0 me-n2" data-kt-password-meter-control="visibility">
 															<i class="ki-duotone ki-eye-slash fs-2"></i>
 															<i class="ki-duotone ki-eye fs-2 d-none"></i>
@@ -84,7 +86,7 @@
 														<div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"></div>
 													</div>
 												</div>
-												<div class="text-muted">Use 8 or more characters with a mix of letters, numbers & symbols.</div>
+												<span style="color:white;">The password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.</span>
 												@if ($errors->has('password'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('password') }}</div>
 												@endif
@@ -92,7 +94,7 @@
 										</div>
 										<div class="col-md-6">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
-												<input placeholder="Repeat Password" name="password_confirmation" type="password" value="{{ old('password_confirmation') }}" autocomplete="off" class="form-control bg-transparent">
+												<input placeholder="Repeat Password" name="password_confirmation" type="password" value="{{ old('password_confirmation') }}" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('password_confirmation'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('password_confirmation') }}</div>
@@ -104,7 +106,7 @@
 										<div class="col-md-6">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
 												<!--begin::phone-->
-												<input type="text" placeholder="Phone No." value="{{ old('phone') }}" name="phone" autocomplete="off" class="form-control bg-transparent">
+												<input type="text" placeholder="Phone No." value="{{ old('phone') }}" name="phone" autocomplete="off" class="form-control bg-transparent white-placeholder"  maxlength="10" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
 												<!--end::phone-->
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('phone'))
@@ -114,7 +116,7 @@
 										</div>
 										<div class="col-md-6">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
-												<input type="text" placeholder="Company" value="{{ old('company') }}" name="company" autocomplete="off" class="form-control bg-transparent">
+												<input type="text" placeholder="Company" value="{{ old('company') }}" name="company" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('company'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('company') }}</div>
@@ -126,7 +128,7 @@
 
 									<div class="row">
 										<div class="fv-row mb-8 fv-plugins-icon-container">
-											<input type="text" placeholder="Designation" value="{{ old('designation') }}" name="designation" autocomplete="off" class="form-control bg-transparent">
+											<input type="text" placeholder="Designation" value="{{ old('designation') }}" name="designation" autocomplete="off" class="form-control bg-transparent white-placeholder">
 											<div class="fv-plugins-message-container invalid-feedback"></div>
 											@if ($errors->has('designation'))
 											<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('designation') }}</div>
@@ -143,8 +145,8 @@
 									</div>
 								</div>
 
-								<div class="text-gray-500 text-center fw-semibold fs-6">Already have an Account?
-									<a href="{{'/'}}" class="link-primary fw-semibold">Sign in</a>
+								<div class="text-gray-500 text-center fw-semibold fs-6"><span style="color:white;">Already have an Account?
+									<a href="{{'/'}}" class="link-primary fw-semibold">Sign in</a></span>
 								</div>
 							</form>
 						</div>
@@ -159,6 +161,7 @@
 	<script src="assets/plugins/global/plugins.bundle.js"></script>
 	<script src="assets/js/scripts.bundle.js"></script>
 	<script src="assets/js/custom/authentication/sign-up/general.js"></script>
+	<script src="assets/js/custom.js"></script>
 	<script>
 		$("#kt_sign_up_step1").click(function() {
 			$("#step1").hide();

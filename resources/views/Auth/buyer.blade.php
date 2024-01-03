@@ -18,6 +18,7 @@
 
 	<link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css">
 	<link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css">
+	<link href="assets/css/style.css" rel="stylesheet" type="text/css" />
 
 </head>
 
@@ -47,7 +48,7 @@
 									<div class="row">
 										<div class="col-md-6 mb-8">
 											<div class="fv-row fv-plugins-icon-container">
-												<input type="text" placeholder="User Name" name="name" value="{{ old('name') }}" autocomplete="off" class="form-control bg-transparent">
+												<input type="text" placeholder="User Name" name="name" value="{{ old('name') }}" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('name'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('name') }}</div>
@@ -56,7 +57,7 @@
 										</div>
 										<div class="col-md-6 mb-8">
 											<div class="fv-row fv-plugins-icon-container">
-												<input type="text" placeholder="Email" value="{{ old('email') }}" name="email" autocomplete="off" class="form-control bg-transparent">
+												<input type="email" placeholder="Email" value="{{ old('email') }}" name="email" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('email'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('email') }}</div>
@@ -70,13 +71,13 @@
 											<div class="fv-row fv-plugins-icon-container" data-kt-password-meter="true">
 												<div class="mb-1">
 													<div class="position-relative mb-3">
-														<input class="form-control bg-transparent" type="password" value="{{ old('password') }}" placeholder="Password" name="password" autocomplete="off">
+														<input class="form-control bg-transparent white-placeholder" type="password" value="{{ old('password') }}" placeholder="Password" name="password" autocomplete="off">
 														<span class="btn btn-sm btn-icon position-absolute translate-middle top-50 end-0 me-n2" data-kt-password-meter-control="visibility">
 															<i class="ki-duotone ki-eye-slash fs-2"></i>
 															<i class="ki-duotone ki-eye fs-2 d-none"></i>
 														</span>
 													</div>
-													<div class="d-flex align-items-center mb-3" data-kt-password-meter-control="highlight">
+													<div class="d-flex align-items-center mb-3 " data-kt-password-meter-control="highlight">
 														<div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2">
 														</div>
 														<div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2">
@@ -87,15 +88,15 @@
 														</div>
 													</div>
 												</div>
-												<div class="text-muted">Use 8 or more characters with a mix of letters, numbers & symbols.</div>
+												<span style="color:white;">The password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.</span>
 												@if ($errors->has('password'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('password') }}</div>
 												@endif
 											</div>
 										</div>
 										<div class="col-md-6 mb-8">
-											<div class="fv-row mb-8 fv-plugins-icon-container">
-												<input placeholder="Repeat Password" name="password_confirmation" type="password" value="{{ old('password_confirmation') }}" autocomplete="off" class="form-control bg-transparent">
+											<div class="fv-row mb-8 fv-plugins-icon-container white-placeholder">
+												<input placeholder="Repeat Password" name="password_confirmation" type="password" value="{{ old('password_confirmation') }}" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('password_confirmation'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('password_confirmation') }}</div>
@@ -108,7 +109,7 @@
 										<div class="col-md-6 mb-8">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
 												<!--begin::phone-->
-												<input type="text" placeholder="Mobile No." value="{{ old('phone') }}" name="phone" autocomplete="off" class="form-control bg-transparent">
+												<input type="text" placeholder="Mobile No." value="{{ old('phone') }}" name="phone" autocomplete="off" class="form-control bg-transparent white-placeholder" maxlength="10" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
 												<!--end::phone-->
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('phone'))
@@ -118,7 +119,7 @@
 										</div>
 										<div class="col-md-6 mb-8">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
-												<input type="text" placeholder="Company" value="{{ old('company') }}" name="company" autocomplete="off" class="form-control bg-transparent">
+												<input type="text" placeholder="Company" value="{{ old('company') }}" name="company" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('company'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('company') }}</div>
@@ -129,7 +130,7 @@
 									<div class="row">
 										<div class="col-md-6 mb-8">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
-												<input type="text" placeholder="Industry" value="{{ old('industry') }}" name="industry" autocomplete="off" class="form-control bg-transparent">
+												<input type="text" placeholder="Industry" value="{{ old('industry') }}" name="industry" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('industry'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('industry') }}</div>
@@ -138,7 +139,7 @@
 										</div>
 										<div class="col-md-6 mb-8">
 											<div class="fv-row mb-8 fv-plugins-icon-container">
-												<input type="text" placeholder="Location" value="{{ old('location') }}" name="location" autocomplete="off" class="form-control bg-transparent">
+												<input type="text" placeholder="Location" value="{{ old('location') }}" name="location" autocomplete="off" class="form-control bg-transparent white-placeholder">
 												<div class="fv-plugins-message-container invalid-feedback"></div>
 												@if ($errors->has('location'))
 												<div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('location') }}</div>
@@ -160,7 +161,7 @@
 									</div>
 								</div>
 
-								<div class="text-gray-500 text-center fw-semibold fs-6">Already have an Account?
+								<div class="text-gray-500 text-center fw-semibold fs-6"><span style="color:white;">Already have an Account?</span>
 									<a href="{{'/'}}" class="link-primary fw-semibold">Sign in</a>
 								</div>
 							</form>
@@ -182,6 +183,7 @@
 			$("#step2").show();
 		});
 	</script>
+	<script src="assets/js/custom.js"></script>
 	<svg id="SvgjsSvg1001" width="2" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgjs="http://svgjs.dev" style="overflow: hidden; top: -100%; left: -100%; position: absolute; opacity: 0;">
 		<defs id="SvgjsDefs1002"></defs>
 		<polyline id="SvgjsPolyline1003" points="0,0"></polyline>

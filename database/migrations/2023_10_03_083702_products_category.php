@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('products_category', function (Blueprint $table) {
             $table->unsignedBigInteger('product_id')->autoIncrement();
-            $table->string('product_catg_desc');
+            $table->string('product_desc');
             $table->unsignedBigInteger('parent_id');
             $table->unsignedTinyInteger('status')->default(1);
             $table->timestamps();

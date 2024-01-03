@@ -28,46 +28,8 @@
     <!--begin::Global Stylesheets Bundle(mandatory for all pages)-->
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="assets/css/style.css" rel="stylesheet" type="text/css" />
     <!--end::Global Stylesheets Bundle-->
-    <style>
-        /* Custom Styles for Form */
-        .custom-form {
-            /* background-color: #f8f9fa; */
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
-            /* Box shadow added */
-
-        }
-
-        /* Style for Submit Button */
-        .btn-success {
-            background-color: #28a745;
-            border-color: #28a745;
-        }
-
-        .btn-success:hover {
-            background-color: #218838;
-            border-color: #218838;
-        }
-
-        /* Style for Heading */
-        .form-heading {
-            color: #000;
-            /* Black color */
-            font-size: 24px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-
-        /* Style for Company Name */
-        .company-name {
-            color: #000;
-            /* Black color */
-        }
-    </style>
-
-
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
@@ -376,17 +338,18 @@
                                     $(document).ready(function() {
                                         // Show success message using SweetAlert2
                                         var successMessage = "{{ Session::get('success') }}";
-
                                         Swal.fire({
                                             icon: 'success',
                                             title: 'Success!',
                                             text: successMessage,
                                             showConfirmButton: false,
-                                            timer: 5000 // Close the alert after 5 seconds
+                                            timer: 2000, // Close the alert after 5 seconds
                                         });
                                     });
                                 </script>
                                 @endif
+
+
 
                             </div>
                             <!--end::Page title-->
@@ -408,15 +371,15 @@
                                         @endphp
                                         <ul class="nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bold" role="tablist">
                                             <li class="nav-item mt-2" role="presentation">
-                                                <a class="nav-link text-active-primary ms-0 me-10 py-5 {{ $step == 0 ? 'active' : '' }}" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="true" role="company">Add Company</a>
+                                                <a class="nav-link text-active-primary ms-0 me-10 py-5 {{ $step == 0 ? 'active' : '' }}" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="true" role="company" style="color: white;">Add Company</a>
                                             </li>
                                             <li class="nav-item mt-2" role="presentation">
 
-                                                <a class="nav-link text-active-primary ms-0 me-10 py-5 {{ $step == 1 ? 'active' : '' }}" <?php if (!empty($company->company_id)) { ?> data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false" tabindex="-1" role="experience" <?php } ?>>Add Clients</a>
+                                                <a class="nav-link text-active-primary ms-0 me-10 py-5 {{ $step == 1 ? 'active' : '' }}" <?php if (!empty($company->company_id)) { ?> data-bs-toggle="tab" href="#kt_tab_pane_2" style="color: white;" aria-selected="false" tabindex="-1" role="experience" <?php } ?>>Add Clients</a>
                                                 <!-- <a id="addClientsTab" class="nav-link text-active-primary ms-0 me-10 py-5" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false" tabindex="-1" role="experience" onclick="enableAddClientsTab()">Add Clients</a> -->
                                             </li>
                                             <li class="nav-item mt-2" role="presentation">
-                                                <a class="nav-link text-active-primary ms-0 me-10 py-5 {{ $step == 2 ? 'active' : '' }}" data-bs-toggle="tab" href="#kt_tab_pane_3" aria-selected="false" tabindex="-1" role="products">Add Services | Products</a>
+                                                <a class="nav-link text-active-primary ms-0 me-10 py-5 {{ $step == 2 ? 'active' : '' }}" data-bs-toggle="tab" href="#kt_tab_pane_3" aria-selected="false" tabindex="-1" role="products" style="color: white;">Add Services | Products</a>
 
                                             </li>
 
@@ -429,141 +392,173 @@
                                                 <!--begin::Step 1-->
                                                 <div class="current" data-kt-stepper-element="content">
                                                     <!--begin::Wrapper-->
-                                                    <div class="w-100">
+                                                    <div class="w-100 pt-3 pb-3">
 
 
-                                                        <form class="mx-auto w-100 mw-600px pt-15 pb-10 fv-plugins-bootstrap5 fv-plugins-framework custom-form" method="post" action="{{ route('companies.add') }}" enctype="multipart/form-data">
+                                                        <form class="mx-auto w-100 mw-600px pt-15 pb-10 fv-plugins-bootstrap5 fv-plugins-framework custom-form" method="post" action="{{ route('companies.add') }}" enctype="multipart/form-data" id="AddCompanyDetails">
                                                             @csrf
                                                             <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
 
                                                                 <input type="hidden" class="form-control form-control-lg form-control-solid" name="company_id" placeholder="" value="{{ $company ? $company->company_id : '' }}">
                                                             </div>
 
-                                                            <div class="row">
-                                                                <div class="col-md-6 mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Company Name</label>
-                                                                    <input type="text" class="form-control form-control-lg form-control-solid" name="company_name" placeholder="" value="{{ $company ? $company->company_name : '' }}">
-                                                                    @if ($errors->has('company_name'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('company_name') }}</div>
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">Company Name</span>
+                                                                <input type="text" class="form-control form-control-lg form-control-solid" name="company_name" placeholder="" value="{{ old('company_name', $company ? $company->company_name : '') }}" style="color: white;">
+                                                                @if ($errors->has('company_name'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('company_name') }}</div>
+                                                                @endif
+                                                            </div>
+
+
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">Team Size</span>
+                                                                <input type="text" class="form-control form-control-lg form-control-solid" name="team_size" placeholder="" value="{{ old('team_size', $company ? $company->team_size : '') }}" style="color: white;" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
+                                                                @if ($errors->has('team_size'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('team_size') }}</div>
+                                                                @endif
+                                                            </div>
+
+
+                                                            <!-- <div class="input-group input-group-sm mb-3">
+                                                                <label class="input-group-text">Logo</label>
+                                                                <input type="file" class="form-control form-control-lg form-control-solid" name="logo" accept=".pdf, .doc, .docs, .png, .jpg, .jpeg" style="color: white;" />
+                                                                @if ($errors->has('logo'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('logo') }}</div>
+                                                                @endif
+                                                            </div> -->
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <label class="input-group-text">Logo</label>
+                                                                <input type="file" class="form-control form-control-lg form-control-solid" id="logoInput" name="logo" accept=".pdf, .doc, .docs, .png, .jpg, .jpeg" style="color: white;">
+                                                                @if ($errors->has('logo'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('logo') }}</div>
+                                                                @endif
+
+                                                                <div class="logo-preview" id="logoPreview">
+                                                                    @if ($company && $company->logo)
+                                                                    <!-- <img src="{{ asset('logo/logo/' . $company->logo) }}" alt="Company Logo" style="max-width: 100px; max-height: 100px; margin-right: 10px;"> -->
+                                                                    <a href="{{ asset('logo/logo/' . $company->logo) }}" target="_blank">
+                                                                        <img src="{{ asset('logo/logo/' . $company->logo) }}" alt="Company Logo" style="max-width: 100px; max-height: 100px; margin-right: 10px;">
+                                                                    </a>
+                                                                    @else
+                                                                    <p>No logo uploaded for this company.</p>
                                                                     @endif
                                                                 </div>
-                                                                <div class="col-md-6 mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Team Size</label>
-                                                                    <input type="text" class="form-control form-control-lg form-control-solid" name="team_size" placeholder="" value="{{ $company ? $company->team_size : '' }}">
-                                                                    @if ($errors->has('team_size'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('team_size') }}</div>
+                                                            </div>
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <label class="input-group-text">Official Website [URL]</label>
+                                                                <input type="url" class="form-control form-control-lg form-control-solid" name="official_website" style="color: white;" placeholder="" value="{{ old('official_website', $company ? $company->official_website : '') }}">
+                                                                @if ($errors->has('official_website'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('official_website') }}</div>
+                                                                @endif
+                                                            </div>
+
+
+
+
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">Pan Number</span>
+                                                                <input type="text" class="form-control form-control-lg form-control-solid" name="pan_number" style="color: white;" placeholder="" value="{{ old('pan_number', $company ? $company->pan_number : '') }}">
+                                                                @if ($errors->has('pan_number'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('pan_number') }}</div>
+                                                                @endif
+                                                            </div>
+
+
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">Upload PAN</span>
+                                                                <input type="file" class="form-control form-control-lg form-control-solid" style="color: white;" name="pan_number_image" accept=".pdf, .doc, .docs, .png, .jpg, .jpeg" id="panInput" />
+                                                                @if ($errors->has('pan_number_image'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('pan_number_image') }}</div>
+                                                                @endif
+                                                                <div class="logo-preview" id="panPreview">
+                                                                    @if ($company && $company->pan_number_image)
+                                                                    <!-- <img src="{{ asset('pan/pan/' . $company->pan_number_image) }}" alt="Company Logo" style="max-width: 100px; max-height: 100px; margin-right: 10px;"> -->
+                                                                    <a href="{{ asset('pan/pan/' . $company->pan_number_image) }}" target="_blank">
+                                                                        <img src="{{ asset('pan/pan/' . $company->pan_number_image) }}" alt="Company Logo" style="max-width: 100px; max-height: 100px; margin-right: 10px;">
+                                                                    </a>
+                                                                    @else
+                                                                    <p>No Pan number Image uploaded for this company.</p>
                                                                     @endif
                                                                 </div>
                                                             </div>
 
-                                                            <!--end::Input group-->
-                                                            <!--begin::Input group-->
-                                                            <div class="row">
-                                                                <div class="col-md-6 mb-8 fv-row fv-plugins-icon-container">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Logo</label>
-                                                                    <input type="file" class="form-control form-control-lg form-control-solid" name="logo" accept=".pdf, .doc, .docs, .png, .jpg, .jpeg" />
-                                                                    @if ($errors->has('logo'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('logo') }}</div>
-                                                                    @endif
-                                                                </div>
-                                                                <div class="col-md-6 mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Official Website [URL]</label>
-                                                                    <input type="url" class="form-control form-control-lg form-control-solid" name="official_website" placeholder="" value="{{ $company ? $company->official_website : '' }}">
-                                                                    @if ($errors->has('official_website'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('official_website') }}</div>
-                                                                    @endif
-                                                                </div>
-                                                            </div>
 
-                                                            <!--end::Input group-->
-                                                            <!--begin::Input group-->
-                                                            <div class="row">
-                                                                <div class="col-md-6 mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Pan Number</label>
-                                                                    <input type="text" class="form-control form-control-lg form-control-solid" name="pan_number" placeholder="" value="{{ $company ? $company->pan_number : '' }}">
-                                                                    @if ($errors->has('pan_number'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('pan_number') }}</div>
-                                                                    @endif
-                                                                </div>
-                                                                <div class="col-md-6 fv-row mb-8 fv-plugins-icon-container">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Upload PAN</label>
-                                                                    <input type="file" class="form-control form-control-lg form-control-solid" name="pan_number_image" accept=".pdf, .doc, .docs, .png, .jpg, .jpeg" />
-                                                                    @if ($errors->has('pan_number_image'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('pan_number_image') }}</div>
-                                                                    @endif
-                                                                </div>
-                                                            </div>
 
-                                                            <div class="row">
-                                                                <div class="col-md-6 mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">GST Number</label>
-                                                                    <input type="text" class="form-control form-control-lg form-control-solid" name="gst_number" placeholder="" value="{{ $company ? $company->gst_number : '' }}">
-                                                                    @if ($errors->has('gst_number'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('gst_number') }}</div>
-                                                                    @endif
-                                                                </div>
-                                                                <div class="col-md-6 mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Total Experience</label>
-                                                                    <div class="input-group">
-                                                                        <!-- Year Input -->
-                                                                        <input type="text" class="form-control form-control-lg form-control-solid" name="experience_in_year" placeholder="Years" value="{{ $company ? $company->experience_in_year : '' }}">
-
-                                                                        <!-- Month Dropdown -->
-                                                                        <select class="form-select form-select-lg form-select-solid" name="experience_in_month">
-                                                                            <option value="0">0</option>
-                                                                            <option value="1">1</option>
-                                                                            <option value="2">2</option>
-                                                                            <option value="3">3</option>
-                                                                            <option value="4">4</option>
-                                                                            <option value="5">5</option>
-                                                                            <option value="6">6</option>
-                                                                            <option value="7">7</option>
-                                                                            <option value="8">8</option>
-                                                                            <option value="9">9</option>
-                                                                            <option value="10">10</option>
-                                                                            <option value="11">11</option>
-                                                                        </select>
-                                                                        <div class="text-center">
-                                                                            <label class="form-label mb-3">Month(s)</label>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">GST Number</span>
+                                                                <input type="text" class="form-control form-control-lg form-control-solid" style="color: white;" name="gst_number" placeholder="" value="{{ old('gst_number', $company ? $company->gst_number : '') }}">
+                                                                @if ($errors->has('gst_number'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('gst_number') }}</div>
+                                                                @endif
                                                             </div>
 
 
-                                                            <!--end::Input group-->
-                                                            <!--begin::Input group-->
-                                                            <div class="row">
-                                                                <div class="col-md-6 mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Vertical specialization</label>
-                                                                    <input type="text" class="form-control form-control-lg form-control-solid" name="specialization" placeholder="" value="{{ $company ? $company->specialization : '' }}">
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">Total Experience</span>
+
+                                                                <!-- Year Input -->
+                                                                <input type="text" class="form-control form-control-lg form-control-solid" style="color: white;" name="experience_in_year" placeholder="Years" value="{{ old('experience_in_year', $company ? $company->experience_in_year : '') }}" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
+
+                                                                <!-- Month Dropdown -->
+                                                                <select class="form-select form-select-lg form-select-solid" style="color: white;" name="experience_in_month">
+                                                                    @for ($i = 0; $i <= 11; $i++) <option value="{{ $i }}" {{ old('experience_in_month', $company ? $company->experience_in_month : '') == $i ? 'selected' : '' }}>{{ $i }}</option>
+                                                                        @endfor
+                                                                </select>
+
+                                                                <div class="input-group-text">
+                                                                    <label class="form-label mb-3">Month(s)</label>
                                                                 </div>
-                                                                <div class="col-md-6 mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Minimum Project Delivered [by budget]</label>
-                                                                    <div class="input-group">
-                                                                        <input type="text" class="form-control form-control-lg form-control-solid" name="min_project_amount" placeholder="Enter amount" value="{{ $company ? $company->min_project_amount : '' }}">
-                                                                        <select class="form-select form-select-lg form-select-solid" name="min_project_currency">
-                                                                            <option value="INR">INR</option>
-                                                                            <option value="USD">USD</option>
-                                                                        </select>
-                                                                    </div>
-                                                                </div>
+                                                                @if ($errors->has('experience_in_year'))    
+                                                                    <div class="fv-plugins-message-container invalid-feedback"> {{ $errors->first('experience_in_year') }}</div>
+                                                                 @endif
                                                             </div>
 
 
-                                                            <!--end::Input group-->
-                                                            <!--begin::Input group-->
-                                                            <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Maximum Project Delivered [by budget]</label>
-                                                                <div class="input-group">
-                                                                    <input type="text" class="form-control form-control-lg form-control-solid" name="max_project_amount" placeholder="Enter amount" value="{{ $company ? $company->max_project_amount : '' }}">
-                                                                    <select class="form-select form-select-lg form-select-solid" name="max_project_currency">
 
-                                                                        <option value="INR">INR</option>
-                                                                        <option value="USD">USD</option>
-                                                                    </select>
-                                                                </div>
+
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">Vertical specialization</span>
+                                                                <input type="text" style="color: white;" class="form-control form-control-lg form-control-solid" name="specialization" placeholder="" value="{{ old('specialization', $company ? $company->specialization : '') }}">
                                                             </div>
+
+
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">Minimum Project Delivered [by budget]</span>
+
+                                                                <!-- Amount Input -->
+                                                                <input type="text" style="color: white;" class="form-control form-control-lg form-control-solid" name="min_project_amount" placeholder="Enter amount" value="{{ old('min_project_amount', $company ? $company->min_project_amount : '') }}" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
+
+                                                                <!-- Currency Dropdown -->
+                                                                <select style="color: white;" class="form-select form-select-lg form-select-solid" name="min_project_currency">
+                                                                    <option value="INR" {{ old('min_project_currency', $company ? $company->min_project_currency : '') == 'INR' ? 'selected' : '' }}>INR</option>
+                                                                    <option value="USD" {{ old('min_project_currency', $company ? $company->min_project_currency : '') == 'USD' ? 'selected' : '' }}>USD</option>
+                                                                </select>
+                                                                @if ($errors->has('min_project_amount'))    
+                                                                    <div class="fv-plugins-message-container invalid-feedback"> {{ $errors->first('min_project_amount') }}</div>
+                                                                 @endif
+                                                            </div>
+
+
+
+
+                                                            <div class="input-group input-group-sm mb-3">
+                                                                <span class="input-group-text">Maximum Project Delivered [by budget]</span>
+
+                                                                <!-- Amount Input -->
+                                                                <input type="text" style="color: white;" class="form-control form-control-lg form-control-solid" name="max_project_amount" placeholder="Enter amount" value="{{ old('max_project_amount', $company ? $company->max_project_amount : '') }}" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
+
+                                                                <!-- Currency Dropdown -->
+                                                                <select style="color: white;" class="form-select form-select-lg form-select-solid" name="max_project_currency">
+                                                                    <option value="INR" {{ old('max_project_currency', $company ? $company->max_project_currency : '') == 'INR' ? 'selected' : '' }}>INR</option>
+                                                                    <option value="USD" {{ old('max_project_currency', $company ? $company->max_project_currency : '') == 'USD' ? 'selected' : '' }}>USD</option>
+                                                                </select>
+                                                                @if ($errors->has('max_project_amount'))    
+                                                                    <div class="fv-plugins-message-container invalid-feedback"> {{ $errors->first('max_project_amount') }}</div>
+                                                                 @endif
+                                                            </div>
+
+
 
                                                             <!--end::Input group-->
                                                             <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
@@ -583,7 +578,9 @@
                                                 <!--begin::Step 2-->
                                                 <div data-kt-stepper-element="content" class="current">
                                                     <div class="container mt-3">
-                                                        <button id="addClientButton" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addNewClients">Add New Client</button>
+                                                        <div class="d-flex justify-content-end mb-3">
+                                                            <button id="addClientButton" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addNewClients">Add New Client</button>
+                                                        </div>
                                                         <table class="table table-bordered yajra-datatable">
                                                             <thead style="background-color:#009ef7;">
                                                                 <tr>
@@ -603,27 +600,25 @@
                                                         </table>
                                                     </div>
                                                 </div>
-
-
-
                                             </div>
                                             <div class="tab-pane fade {{ $step == 2 ? 'active show' : 'hide' }}" id="kt_tab_pane_3" role="tabpanel">
 
 
                                                 <!-- Radio Button for Selecting Services or Products -->
-                                                <div class="mb-10 fv-row">
-                                                    <label class="required form-label mb-3">Would you like to add services or products?</label>
+                                                <div class="mb-10 mt-20 fv-row">
+                                                    <label class="required form-label mb-3" style="color:white;font-size:15px;">Would you like to add services or products?</label>
                                                     <div class="form-check form-check-inline">
-                                                        <input class="form-check-input" type="radio" name="service_or_product" value="services">
-                                                        <label class="form-check-label" for="service">Services</label>
+                                                        <input class="form-check-input" type="radio" name="service_or_product" value="services" {{ old('formType') == 'services' ? 'checked' : '' }}>
+                                                        <label class="form-check-label" for="service" style="color:white">Services</label>
                                                     </div>
                                                     <div class="form-check form-check-inline">
-                                                        <input class="form-check-input" type="radio" name="service_or_product" value="products">
-                                                        <label class="form-check-label" for="product">Products</label>
+                                                        <input class="form-check-input" type="radio" name="service_or_product" value="products" {{ old('formType') == 'products' ? 'checked' : '' }}>
+                                                        <label class="form-check-label" for="product" style="color:white">Products</label>
                                                     </div>
                                                 </div>
-                                                <form class="mx-auto w-100 mw-600px pt-15 pb-10 fv-plugins-bootstrap5 fv-plugins-framework" method="POST" action="{{ route('addServices') }}" enctype="multipart/form-data">
+                                                <form class="mx-auto w-100 mw-600px pt-3 pb-10 fv-plugins-bootstrap5 fv-plugins-framework" method="POST" action="{{ route('addServices') }}" enctype="multipart/form-data">
                                                     <!-- Fields for Services -->
+                                                    <input type="hidden" name="formType" id="formTypeAddServices" value="">
                                                     @csrf
                                                     <div id="servicesFields" style="display: none;">
 
@@ -631,64 +626,64 @@
 
                                                             <input type="hidden" class="form-control form-control-lg form-control-solid" name="company_id" placeholder="" value="{{ $company ? $company->company_id : '' }}">
                                                         </div>
-                                                        <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                            <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Services Categories</label>
-                                                            <select class="form-control form-control-lg form-control-solid" name="parent_id" id="categoryDropdown">
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Services Categories</span>
+                                                            <select style="color:white" class="form-control form-control-lg form-control-solid" name="parent_id" id="categoryDropdown">
                                                                 <option value="">-----Select----</option>
 
                                                                 @foreach ($categories as $category)
-                                                                <option value="{{ $category->service_id; }}">{{ $category->service_desc}}</option>
+                                                                <option value="{{ $category->service_id }}">{{ $category->service_desc }}</option>
                                                                 @endforeach
                                                             </select>
                                                         </div>
-                                                        <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                            <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Services Sub Categories</label>
-                                                            <select class="form-control form-control-lg form-control-solid" name="sub_service_id" id="subCategoryDropdown">
 
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Services Sub Categories</span>
+                                                            <select style="color:white" class="form-control form-control-lg form-control-solid" name="sub_service_id" id="subCategoryDropdown"></select>
+                                                        </div>
+
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <div id="otherSubcategoryInputContainer" style="display: none;">
+                                                                <span class="input-group-text">Other Subcategory</span>
+                                                                <input style="color:white" type="text" class="form-control form-control-lg form-control-solid" name="other_subcategory" id="otherSubcategoryInput">
+                                                                @if ($errors->getBag('addServices')->has('other_subcategory'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addServices')->first('other_subcategory') }}</div>
+                                                                @endif
+                                                            </div>
+                                                        </div>
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Services Name</span>
+                                                            <input style="color:white" type="text" class="form-control form-control-lg form-control-solid" name="service_desc" placeholder="" value="">
+                                                            @if ($errors->getBag('addServices')->has('service_desc'))
+                                                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addServices')->first('service_desc') }}</div>
+                                                            @endif
+                                                        </div>
+
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Services Description</span>
+                                                            <textarea style="color:white" class="form-control form-control-lg form-control-solid" name="serviceDesc" placeholder=""></textarea>
+                                                            @if ($errors->getBag('addServices')->has('serviceDesc'))
+                                                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addServices')->first('serviceDesc') }}</div>
+                                                            @endif
+                                                        </div>
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Services Certifications</span>
+                                                            <input style="color:white" type="file" class="form-control form-control-lg form-control-solid" name="service_certifications" accept=".pdf, .doc, .docx" />
+                                                            @if ($errors->getBag('addServices')->has('service_certifications'))
+                                                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addServices')->first('service_certifications') }}</div>
+                                                            @endif
+
+                                                        </div>
+
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Billing Type</span>
+                                                            <select style="color:white" class="form-select form-select-lg form-select-solid" name="billing_type">
+                                                                <option value="hourly">Hourly</option>
+                                                                <option value="project based">Project Based</option>
                                                             </select>
                                                         </div>
-                                                        <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                            <div id="otherSubcategoryInputContainer" style="display: none;">
-                                                                <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Other Subcategory</label>
-                                                                <input type="text" class="form-control form-control-lg form-control-solid" name="other_subcategory" id="otherSubcategoryInput">
-                                                                @if ($errors->has('other_subcategory'))
-                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('other_subcategory') }}</div>
-                                                                @endif
-                                                            </div>
-                                                        </div>
 
-                                                        <div class="mb-10 row">
-                                                            <div class="col-md-6 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Services Name</label>
-                                                                <input type="text" class="form-control form-control-lg form-control-solid" name="service_desc" placeholder="" value="">
-                                                                @if ($errors->has('service_desc'))
-                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('service_desc') }}</div>
-                                                                @endif
-                                                            </div>
-                                                            <div class="col-md-6 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Services Description</label>
-                                                                <textarea class="form-control form-control-lg form-control-solid" name="serviceDesc" placeholder=""></textarea>
-                                                                @if ($errors->has('serviceDesc'))
-                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('serviceDesc') }}</div>
-                                                                @endif
-                                                            </div>
-                                                        </div>
-                                                        <div class="mb-10 row">
-                                                            <div class="col-md-6 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Services Certifications</label>
-                                                                <input type="file" class="form-control form-control-lg form-control-solid" name="service_certifications" accept=".pdf, .doc, .docx" />
-                                                                @if ($errors->has('service_certifications'))
-                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('service_certifications') }}</div>
-                                                                @endif
-                                                            </div>
-                                                            <div class="col-md-6 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Billing Type</label>
-                                                                <select class="form-select form-select-lg form-select-solid" name="billing_type">
-                                                                    <option value="hourly">Hourly</option>
-                                                                    <option value="project based">Project Based</option>
-                                                                </select>
-                                                            </div>
-                                                        </div>
+
                                                         <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
                                                             <button type="Submit" class="btn btn-primary">Save</button>
                                                         </div>
@@ -697,87 +692,72 @@
                                                 </form>
 
 
-                                                <form class="mx-auto w-100 mw-600px pt-15 pb-10 fv-plugins-bootstrap5 fv-plugins-framework" method="POST" action="{{ route('addProducts') }}" enctype="multipart/form-data">
+                                                <form class="mx-auto w-100 mw-600px pt-0 pb-10 fv-plugins-bootstrap5 fv-plugins-framework" method="POST" action="{{ route('addProducts') }}" enctype="multipart/form-data">
                                                     <!-- Fields for Products -->
+                                                    <input type="hidden" name="formType" id="formTypeAddProducts" value="">
                                                     @csrf
                                                     <div id="productsFields" style="display: none;">
                                                         <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
 
                                                             <input type="hidden" class="form-control form-control-lg form-control-solid" name="company_id" placeholder="" value="{{ $company ? $company->company_id : '' }}">
                                                         </div>
-                                                        <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                            <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Product Categories</label>
-                                                            <select class="form-control form-control-lg form-control-solid" name="parent_id" id="productCategoryDropdown">
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Product Categories</span>
+                                                            <select style="color:white" class="form-control form-control-lg form-control-solid" name="parent_id" id="productCategoryDropdown">
                                                                 <option value="">-----Select----</option>
 
-
-                                                                @foreach ($productCategories as $productCategories)
-                                                                <option value="{{ $productCategories->product_id; }}">{{ $productCategories->product_desc; }}</option>
+                                                                @foreach ($productCategories as $productCategory)
+                                                                <option value="{{ $productCategory->product_id }}">{{ $productCategory->product_desc }}</option>
                                                                 @endforeach
 
                                                             </select>
                                                         </div>
-                                                        <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                            <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Product Sub Categories</label>
-                                                            <select class="form-control form-control-lg form-control-solid" name="sub_product_category_id" id="subProductCategoryDropdown">
 
-                                                            </select>
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Product Sub Categories</span>
+                                                            <select style="color:white" class="form-control form-control-lg form-control-solid" name="sub_product_category_id" id="subProductCategoryDropdown"></select>
                                                         </div>
-                                                        <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
+
+                                                        <div class="input-group input-group-sm mb-3">
                                                             <div id="otherSubProductcategoryInputContainer" style="display: none;">
-                                                                <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Other Subcategory</label>
-                                                                <input type="text" class="form-control form-control-lg form-control-solid" name="other_productsubcategory" id="otherProductSubcategoryInput">
-                                                                @if ($errors->has('other_productsubcategory'))
-                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('other_productsubcategory') }}</div>
+                                                                <span class="input-group-text">Other Subcategory</span>
+                                                                <input style="color:white" type="text" class="form-control form-control-lg form-control-solid" name="other_productsubcategory" id="otherProductSubcategoryInput">
+                                                                @if ($errors->getBag('addProducts')->has('other_productsubcategory'))
+                                                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addProducts')->first('other_productsubcategory') }}</div>
                                                                 @endif
                                                             </div>
                                                         </div>
-                                                        <div class="row">
-                                                            <div class="col-md-6">
-                                                                <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Product Name</label>
-                                                                    <input type="text" class="form-control form-control-lg form-control-solid" name="product_desc" placeholder="" value="">
-                                                                    @if ($errors->has('product_desc'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('product_desc') }}</div>
-                                                                    @endif
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-md-6">
-                                                                <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Product Description</label>
-                                                                    <textarea class="form-control form-control-lg form-control-solid" name="description" placeholder=""></textarea>
-                                                                    @if ($errors->has('description'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('description') }}</div>
-                                                                    @endif
-                                                                </div>
-                                                            </div>
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Product Name</span>
+                                                            <input style="color:white" type="text" class="form-control form-control-lg form-control-solid" name="product_desc" placeholder="" value="">
+                                                            @if ($errors->getBag('addProducts')->has('product_desc'))
+                                                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addProducts')->first('product_desc') }}</div>
+                                                            @endif
                                                         </div>
-
-                                                        <div class="row">
-                                                            <div class="col-md-6">
-                                                                <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="required form-label mb-3" style="font-weight: bold; font-size: 13px;">Product Certifications</label>
-                                                                    <input type="file" class="form-control form-control-lg form-control-solid" name="certifications" accept=".pdf, .doc, .docx" />
-                                                                    @if ($errors->has('certifications'))
-                                                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('certifications') }}</div>
-                                                                    @endif
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-md-6">
-                                                                <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                                                    <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Tentative Cost [per unit]</label>
-                                                                    <div class="input-group">
-                                                                        <input type="text" class="form-control form-control-lg form-control-solid" name="tentative_cost" placeholder="Enter amount" value="">
-                                                                        @if ($errors->has('tentative_cost'))
-                                                                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('tentative_cost') }}</div>
-                                                                        @endif
-                                                                        <select class="form-select form-select-lg form-select-solid" name="currency">
-                                                                            <option value="INR">INR</option>
-                                                                            <option value="USD">USD</option>
-                                                                        </select>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <span class="input-group-text">Product Description</span>
+                                                            <textarea style="color:white" class="form-control form-control-lg form-control-solid" name="description" placeholder=""></textarea>
+                                                            @if ($errors->getBag('addProducts')->has('description'))
+                                                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addProducts')->first('description') }}</div>
+                                                            @endif
+                                                        </div>
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <label class="input-group-text">Product Certifications</label>
+                                                            <input style="color:white" type="file" class="form-control form-control-lg form-control-solid" name="certifications" accept=".pdf, .doc, .docx" />
+                                                            @if ($errors->getBag('addProducts')->has('certifications'))
+                                                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addProducts')->first('certifications') }}</div>
+                                                            @endif
+                                                        </div>
+                                                        <div class="input-group input-group-sm mb-3">
+                                                            <label class="input-group-text">Tentative Cost [per unit]</label>
+                                                            <input style="color:white" type="text" class="form-control form-control-lg form-control-solid" name="tentative_cost" placeholder="Enter amount" value="">
+                                                            @if ($errors->getBag('addProducts')->has('tentative_cost'))
+                                                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addProducts')->first('tentative_cost') }}</div>
+                                                            @endif
+                                                            <select style="color:white" class="form-select form-select-lg form-select-solid" name="currency">
+                                                                <option value="INR">INR</option>
+                                                                <option value="USD">USD</option>
+                                                            </select>
                                                         </div>
 
                                                         <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
@@ -818,6 +798,8 @@
     <script>
         var hostUrl = "assets/";
     </script>
+
+
     <!--begin::Global Javascript Bundle(mandatory for all pages)-->
     <script src="assets/plugins/global/plugins.bundle.js"></script>
     <script src="assets/js/scripts.bundle.js"></script>
@@ -854,100 +836,86 @@
                 <form class="mx-auto w-100 mw-600px pt-15 pb-10 fv-plugins-bootstrap5 fv-plugins-framework" method="POST" action="" id="update-form">
                     @csrf
 
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Client Name</label>
-                                <input type="text" class="form-control form-control-lg form-control-solid" id="client_name" name="client_name" placeholder="" value="">
-                                @if ($errors->has('client_name'))
-                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('client_name') }}</div>
-                                @endif
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Project Title</label>
-                                <input type="text" class="form-control form-control-lg form-control-solid" id="project_title" name="project_title" placeholder="" value="">
-                                @if ($errors->has('project_title'))
-                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('project_title') }}</div>
-                                @endif
-                            </div>
-                        </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Client Name</span>
+                        <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->has('client_name')) is-invalid @endif" id="client_name" name="client_name" placeholder="" value="">
+                        @if ($errors->has('client_name'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('client_name') }}</div>
+                        @endif
                     </div>
 
-                    <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                        <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Description [Min:10, Max:400]</label>
-                        <textarea class="form-control form-control-lg form-control-solid" id="description" name="description" rows="4" placeholder=""></textarea>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Project Title</span>
+                        <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->has('project_title')) is-invalid @endif" id="project_title" name="project_title" placeholder="" value="">
+                        @if ($errors->has('project_title'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('project_title') }}</div>
+                        @endif
+                    </div>
+
+
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Description [Min:10, Max:400]</span>
+                        <textarea style="color:white" class="form-control form-control-lg form-control-solid @if($errors->has('description')) is-invalid @endif" id="description" name="description" rows="4" placeholder=""></textarea>
                         @if ($errors->has('description'))
                         <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('description') }}</div>
                         @endif
                     </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Highlights</label>
-                                <input type="text" class="form-control form-control-lg form-control-solid" id="highlights" name="highlights" placeholder="" value="">
-                                @if ($errors->has('highlights'))
-                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('highlights') }}</div>
-                                @endif
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;"> Project Size [Financially]</label>
-                                <div class="input-group">
-                                    <input type="text" class="form-control form-control-lg form-control-solid" id="project_size" name="project_size" placeholder="Enter amount" value="">
-                                    @if ($errors->has('project_size'))
-                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('project_size') }}</div>
-                                    @endif
-                                    <select class="form-select form-select-lg form-select-solid" id="project_size_currency" name="project_size_currency">
-                                        <option value="INR">INR</option>
-                                        <option value="USD">USD</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Highlights</span>
+                        <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->has('highlights')) is-invalid @endif" id="highlights" name="highlights" placeholder="" value="">
+                        @if ($errors->has('highlights'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('highlights') }}</div>
+                        @endif
+                    </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;"> Project Size [Financially]</span>
+                        <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->has('project_size')) is-invalid @endif" id="project_size" name="project_size" placeholder="Enter amount" value="" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
+                        @if ($errors->has('project_size'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('project_size') }}</div>
+                        @endif
+                        <select style="color:white" class="form-select form-select-lg form-select-solid" id="project_size_currency" name="project_size_currency">
+                            <option value="INR">INR</option>
+                            <option value="USD">USD</option>
+                        </select>
                     </div>
 
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Project Duration</label>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Project Duration</span>
 
-                                <div class="input-group">
-                                    <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;"> Year[s]</label>
-                                    <input type="text" class="form-control form-control-lg form-control-solid" id="project_duration_in_year" name="project_duration_in_year" placeholder="Years" value="">
-                                    @if ($errors->has('project_duration_in_year'))
-                                    <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('project_duration_in_year') }}</div>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mb-10 fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                <label class="form-label mb-3" style="visibility: hidden;">Placeholder for spacing</label>
+                        <div class="input-group">
+                            <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->has('project_duration_in_year')) is-invalid @endif" id="project_duration_in_year" name="project_duration_in_year" placeholder="Years" value="" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
+                            @if ($errors->has('project_duration_in_year'))
+                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('project_duration_in_year') }}</div>
+                            @endif
+                            <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Year[s]</span>
 
-                                <div class="input-group">
-                                    <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;"> Month[s]</label>
-                                    <select class="form-select form-select-lg form-select-solid" id="project_duration_in_month" name="project_duration_in_month">
-                                        <option value="0">0 </option>
-                                        <option value="1">1 </option>
-                                        <option value="2">2 </option>
-                                        <option value="3">3 </option>
-                                        <option value="4">4 </option>
-                                        <option value="5">5 </option>
-                                        <option value="6">6 </option>
-                                        <option value="7">7 </option>
-                                        <option value="8">8 </option>
-                                        <option value="9">9 </option>
-                                        <option value="10">10 </option>
-                                        <option value="11">11 </option>
-                                    </select>
-                                </div>
+                            <!-- Add a space or separator between years and months -->
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="visibility: hidden;">Separator</span>
                             </div>
+
+                            <select style="color:white" class="form-select form-select-lg form-select-solid @if($errors->has('project_duration_in_month')) is-invalid @endif" id="project_duration_in_month" name="project_duration_in_month">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                            </select>
+                            <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Month[s]</span>
                         </div>
+
+                        @if ($errors->has('project_duration_in_month'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('project_duration_in_month') }}</div>
+                        @endif
                     </div>
+
 
                     <button type="submit" id="update-button" data-id="" class="btn btn-primary">Update</button>
                 </form>
@@ -981,90 +949,94 @@
                 <form id="experience-form" class="mx-auto w-100 mw-600px pt-15 pb-10 fv-plugins-bootstrap5 fv-plugins-framework" method="POST" action="{{ route('addclient.post') }}">
                     @csrf
                     <input type="hidden" class="form-control form-control-lg form-control-solid" id="client_name" name="companyId" placeholder="" value="">
-                    <div class="mb-10 d-flex justify-content-between">
-                        <div class="fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid" style="width: 48%;">
-                            <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Client Name</label>
-                            <input type="text" class="form-control form-control-lg form-control-solid" id="client_name" name="clientName" placeholder="" value="">
-                            @if ($errors->has('clientName'))
-                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('clientName') }}</div>
-                            @endif
-                        </div>
-                        <div class="fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid" style="width: 48%;">
-                            <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Project Title</label>
-                            <input type="text" class="form-control form-control-lg form-control-solid" id="project_title" name="projectTitle" placeholder="" value="">
-                            @if ($errors->has('projectTitle'))
-                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('projectTitle') }}</div>
-                            @endif
-                        </div>
+
+
+
+
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Client Name</span>
+                        <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->getBag('addExperience')->has('clientName')) is-invalid @endif" id="client_name" name="clientName" placeholder="" value="{{ old('clientName') }}">
+                        @if ($errors->getBag('addExperience')->has('clientName'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addExperience')->first('clientName') }}</div>
+                        @endif
                     </div>
 
-                    <div class="mb-10 d-flex justify-content-between">
-                        <div class="fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid" style="width: 48%;">
-                            <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Description [Min:10, Max:400]</label>
-                            <textarea class="form-control form-control-lg form-control-solid" id="description" name="desc" rows="4" placeholder=""></textarea>
-                            @if ($errors->has('desc'))
-                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('desc') }}</div>
-                            @endif
-                        </div>
 
-                        <div class="fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid" style="width: 48%;">
-                            <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Highlights</label>
-                            <input type="text" class="form-control form-control-lg form-control-solid" id="highlights" name="projectHighlights" placeholder="" value="">
-                            @if ($errors->has('projectHighlights'))
-                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('projectHighlights') }}</div>
-                            @endif
-                        </div>
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Project Title</span>
+                        <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->getBag('addExperience')->has('projectTitle')) is-invalid @endif" id="project_title" name="projectTitle" placeholder="" value="{{ old('projectTitle') }}">
+                        @if ($errors->getBag('addExperience')->has('projectTitle'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addExperience')->first('projectTitle') }}</div>
+                        @endif
                     </div>
 
-                    <div class="mb-10 d-flex justify-content-between">
-                        <div class="fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid" style="width: 48%;">
-                            <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Project Size [Financially]</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control form-control-lg form-control-solid" id="project_size" name="projectSize" placeholder="Enter amount" value="">
-                                @if ($errors->has('projectSize'))
-                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('projectSize') }}</div>
-                                @endif
-                                <select class="form-select form-select-lg form-select-solid" id="project_size_currency" name="projectSizeCurrency">
-                                    <option value="INR">INR</option>
-                                    <option value="USD">USD</option>
-                                </select>
+
+
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Description [Min:10, Max:400]</span>
+                        <textarea class="form-control form-control-lg form-control-solid @if($errors->getBag('addExperience')->has('desc')) is-invalid @endif" id="description" name="desc" rows="4" placeholder="">{{ old('desc') }}</textarea>
+                        @if ($errors->getBag('addExperience')->has('desc'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addExperience')->first('desc') }}</div>
+                        @endif
+                    </div>
+
+
+
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Highlights</span>
+                        <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->getBag('addExperience')->has('projectHighlights')) is-invalid @endif" id="highlights" name="projectHighlights" placeholder="" value="{{ old('projectHighlights') }}">
+                        @if ($errors->getBag('addExperience')->has('projectHighlights'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addExperience')->first('projectHighlights') }}</div>
+                        @endif
+                    </div>
+
+
+
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Project Size [Financially]</span>
+                        <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->getBag('addExperience')->has('projectSize')) is-invalid @endif" id="project_size" name="projectSize" placeholder="Enter amount" value="{{ old('projectSize') }}" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
+                        @if ($errors->getBag('addExperience')->has('projectSize'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addExperience')->first('projectSize') }}</div>
+                        @endif
+                        <select style="color:white" class="form-select form-select-lg form-select-solid" id="project_size_currency" name="projectSizeCurrency">
+                            <option value="INR" {{ old('projectSizeCurrency') == 'INR' ? 'selected' : '' }}>INR</option>
+                            <option value="USD" {{ old('projectSizeCurrency') == 'USD' ? 'selected' : '' }}>USD</option>
+                        </select>
+                    </div>
+
+
+
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Project Duration</span>
+                        <div class="input-group">
+                            <input style="color:white" type="text" class="form-control form-control-lg form-control-solid @if($errors->getBag('addExperience')->has('projectDurationInYear')) is-invalid @endif" id="project_duration_in_year" name="projectDurationInYear" placeholder="Years" value="{{ old('projectDurationInYear') }}" onkeypress="return allowNumbers(event)"  onpaste="return handlePaste(event)">
+                            @if ($errors->getBag('addExperience')->has('projectDurationInYear'))
+                            <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addExperience')->first('projectDurationInYear') }}</div>
+                            @endif
+                            <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Year[s]</span>
+
+                            <!-- Add a space or separator between years and months -->
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="visibility: hidden;">Separator</span>
                             </div>
+
+                            <select style="color:white" class="form-select form-select-lg form-select-solid @if($errors->getBag('addExperience')->has('projectDurationInMonth')) is-invalid @endif" id="project_duration_in_month" name="projectDurationInMonth">
+                                @for ($i = 0; $i <= 11; $i++) <option value="{{ $i }}" {{ old('projectDurationInMonth') == $i ? 'selected' : '' }}>{{ $i }}</option>
+                                    @endfor
+                            </select>
+                            <span class="input-group-text" style="font-weight: bold; font-size: 13px;">Month[s]</span>
                         </div>
 
-                        <div class="fv-row fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid" style="width: 48%;">
-                            <label class="form-label mb-3" style="font-weight: bold; font-size: 13px;">Project Duration</label>
-                            <div class="input-group">
-                                <!-- Year Input -->
-                                <input type="text" class="form-control form-control-lg form-control-solid" name="projectDurationInYear" placeholder="Years" value="">
-                                @if ($errors->has('projectDurationInYear'))
-                                <div class="fv-plugins-message-container invalid-feedback">{{ $errors->first('projectDurationInYear') }}</div>
-                                @endif
-                                <!-- Month Dropdown -->
-                                <select class="form-select form-select-lg form-select-solid" name="projectDurationInMonth">
-                                    <option value="0">0 month</option>
-                                    <option value="1">1 month</option>
-                                    <option value="2">2 months</option>
-                                    <option value="3">3 months</option>
-                                    <option value="4">4 months</option>
-                                    <option value="5">5 months</option>
-                                    <option value="6">6 months</option>
-                                    <option value="7">7 months</option>
-                                    <option value="8">8 months</option>
-                                    <option value="9">9 months</option>
-                                    <option value="10">10 months</option>
-                                    <option value="11">11 months</option>
-                                </select>
-                            </div>
-                        </div>
+                        @if ($errors->getBag('addExperience')->has('projectDurationInMonth'))
+                        <div class="fv-plugins-message-container invalid-feedback">{{ $errors->getBag('addExperience')->first('projectDurationInMonth') }}</div>
+                        @endif
                     </div>
                     <button type="submit" id="add-button" class="btn btn-primary">Add</button>
                 </form>
-
             </div>
         </div>
     </div>
 </div>
-
 <script type="text/javascript">
     $(function() {
 
@@ -1119,6 +1091,12 @@
 
     });
 </script>
+
+@if(session('errors') && session('errors')->hasBag('addExperience'))
+<script>
+    $("#addNewClients").modal('toggle');
+</script>
+@endif
 <script src="assets/js/custom.js"></script>
 
 </html>

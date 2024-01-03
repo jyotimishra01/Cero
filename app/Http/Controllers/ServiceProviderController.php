@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Http\Response;
-use App\Http\Requests\ServiceProvider;
+use App\Http\Requests\ServiceProviderRequest;
+use App\Http\Requests\CreateCompanyRequest;
+use App\Http\Requests\AddExperienceRequest;
 use App\Models\verifytoken;
 use App\Models\Company;
 use App\Mail\WelcomeMail;
@@ -30,7 +32,7 @@ class ServiceProviderController extends Controller
         return view('auth.serviceProvider');
     }
 
-    public function registerServiceProvider(ServiceProvider $request)
+    public function registerServiceProvider(ServiceProviderRequest $request)
     {
         $validatedData = $request->validated();
         $user = User::create([
@@ -219,7 +221,7 @@ class ServiceProviderController extends Controller
 
         // Validation rules
         $rules = [
-            'company_name' => 'required|string|max:255|regex:/^[a-zA-Z0-9\s\-]+$/',
+            'company_name' => 'required|string|max:100|regex:/^[a-zA-Z0-9\s\-]+$/',
             'team_size' => 'required|integer',
             'official_website' => 'url',
             'pan_number' => [
@@ -235,7 +237,7 @@ class ServiceProviderController extends Controller
                 'regex:/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}[Z]{1}[0-9A-Z]{1}$/',
             ],
             'experience_in_month' => 'required|integer|min:0|max:30',
-            'experience_in_year' => 'required|integer|min:0|max:11',
+            'experience_in_year' => 'required|integer|min:0|max:30',
             'specialization' => 'required|string|max:255',
             'min_project_amount' => 'required|numeric',
             'min_project_currency' => 'required|string|max:255',
@@ -244,7 +246,71 @@ class ServiceProviderController extends Controller
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'pan_number_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
-        $request->validate($rules);
+        $customMessages = [
+            'company_name.required' => 'The company name is required.',
+            'company_name.string' => 'The company name must be a string.',
+            'company_name.max' => 'The company name must not exceed :max characters.',
+            'company_name.regex' => 'Special characters are not allowed in the company name.',
+            
+            'team_size.required' => 'The team size is required.',
+            'team_size.integer' => 'The team size must be an integer.',
+            
+            'official_website.url' => 'The official website must be a valid URL.',
+            
+            'pan_number.required' => 'The PAN number is required.',
+            'pan_number.string' => 'The PAN number must be a string.',
+            'pan_number.max' => 'The PAN number must not exceed :max characters.',
+            'pan_number.regex' => 'Invalid PAN number format. Please enter a valid PAN number.',
+            
+            'gst_number.required' => 'The GST number is required.',
+            'gst_number.string' => 'The GST number must be a string.',
+            'gst_number.max' => 'The GST number must not exceed :max characters.',
+            'gst_number.regex' => 'Invalid GST number format. Please enter a valid GST number.',
+            
+            'experience_in_month.required' => 'The experience in months is required.',
+            'experience_in_month.integer' => 'The experience in months must be an integer.',
+            'experience_in_month.min' => 'The experience in months must be at least :min.',
+            'experience_in_month.max' => 'The experience in months must not exceed :max.',
+            
+            'experience_in_year.required' => 'The experience in years is required.',
+            'experience_in_year.integer' => 'The experience in years must be an integer.',
+            'experience_in_year.min' => 'The experience in years must be at least :min.',
+            'experience_in_year.max' => 'The experience in years must not exceed :max.',
+            
+            'specialization.required' => 'The specialization is required.',
+            'specialization.string' => 'The specialization must be a string.',
+            'specialization.max' => 'The specialization must not exceed :max characters.',
+            
+            'min_project_amount.required' => 'The minimum project amount is required.',
+            'min_project_amount.numeric' => 'The minimum project amount must be a number.',
+            
+            'min_project_currency.required' => 'The minimum project currency is required.',
+            'min_project_currency.string' => 'The minimum project currency must be a string.',
+            'min_project_currency.max' => 'The minimum project currency must not exceed :max characters.',
+            
+            'max_project_amount.required' => 'The maximum project amount is required.',
+            'max_project_amount.numeric' => 'The maximum project amount must be a number.',
+            
+            'max_project_currency.required' => 'The maximum project currency is required.',
+            'max_project_currency.string' => 'The maximum project currency must be a string.',
+            'max_project_currency.max' => 'The maximum project currency must not exceed :max characters.',
+            
+            'logo.image' => 'The logo must be an image.',
+            'logo.mimes' => 'The logo must be a file of type: jpeg, png, jpg, gif.',
+            'logo.max' => 'The logo must not be larger than :max kilobytes.',
+            
+            'pan_number_image.image' => 'The PAN number image must be an image.',
+            'pan_number_image.mimes' => 'The PAN number image must be a file of type: jpeg, png, jpg, gif.',
+            'pan_number_image.max' => 'The PAN number image must not be larger than :max kilobytes.',
+        ];
+        
+        $validator = Validator::make($request->all(),$rules,$customMessages);
+       
+
+        if ($validator->fails()) {
+            session(['step' => 0]);
+            return redirect()->route('addCompany')->withErrors($validator)->withInput();
+        }
 
         $user = Auth::user();
         $logo = $pan_number_image = null;
@@ -261,15 +327,18 @@ class ServiceProviderController extends Controller
             $file->move(public_path($path), $pan_number_image);
         }
         $company_id = $request->input('company_id');
+       $array=[];
         $array = [
-            'company_name' => $request->input('company_name'),
+            'company_name' => strip_tags($request->input('company_name')),
             'team_size' => $request->input('team_size'),
+            'logo'      =>$logo,
             'official_website' => $request->input('official_website'),
             'pan_number' => $request->input('pan_number'),
+            'pan_number_image'=>$pan_number_image,
             'gst_number' => $request->input('gst_number'),
             'experience_in_month' => $request->input('experience_in_month'),
             'experience_in_year' => $request->input('experience_in_year'),
-            'specialization' => $request->input('specialization'),
+            'specialization' => strip_tags($request->input('specialization')),
             'min_project_amount' => $request->input('min_project_amount'),
             'min_project_currency' => $request->input('min_project_currency'),
             'max_project_amount' => $request->input('max_project_amount'),
@@ -282,14 +351,30 @@ class ServiceProviderController extends Controller
         if ($pan_number_image) {
             $array['pan_number_image'] = $pan_number_image;
         }
+      
         if ($company_id) {
             $company = Company::where('company_id', $company_id)->update($array);
             session(['step' => 1]);
-            return redirect()->route('addCompany')->with('success', 'Company Updated Successfully!!');
-        } else {
+            // return redirect()->route('addCompany')->with('success', 'Company Updated Successfully!!');
+            if ($company) {
+                session(['step' => 1]);
+                return redirect()->route('addCompany')->with('success', 'Company Updated Successfully!!');
+            } else {
+                // Company update failed, return with errors
+                return redirect()->route('addCompany')->withErrors(['error' => 'Failed to update the company.'])->withInput();
+            }
+        } 
+        else {
             $company = Company::create($array);
             session(['step' => 1]);
-            return redirect()->route('addCompany')->with('success', 'Company Added Successfully!!');
+            // return redirect()->route('addCompany')->with('success', 'Company Added Successfully!!');
+            if ($company) {
+                session(['step' => 1]);
+                return redirect()->route('addCompany')->with('success', 'Company Added Successfully!!');
+            } else {
+                // Company creation failed, return with errors
+                return redirect()->route('addCompany')->withErrors(['error' => 'Failed to create the company.'])->withInput();
+            }
         }
     }
 
@@ -313,12 +398,15 @@ class ServiceProviderController extends Controller
             'projectHighlights' => 'required|string',
             'projectSize' => 'required|numeric',
             'projectSizeCurrency' => 'required|string',
-            'projectDurationInYear' => 'required|integer|min:0|max:11',
-            'projectDurationInMonth' => 'required|integer|min:0|max:30',
+            'projectDurationInYear' => 'required|numeric',
+            'projectDurationInMonth' => 'required|numeric|min:0|max:30',
         ];
 
-        // Validate the request
-        $request->validate($rules);
+        $validator = Validator::make($request->all(), $rules);
+        if ($validator->fails()) {
+            session(['step' => 1]);
+            return redirect()->route('addCompany')->withErrors($validator, 'addExperience')->withInput();
+        }
 
         $user = Auth::user();
         $company = Company::where('user_id', $user->user_id)->first();
@@ -326,10 +414,11 @@ class ServiceProviderController extends Controller
         try {
             // Create a new ClientExperience instance
             $experience = new ClientExperience;
-            $experience->client_name = $request->input('clientName');
-            $experience->project_title = $request->input('projectTitle');
-            $experience->description = $request->input('desc');
-            $experience->highlights = $request->input('projectHighlights');
+            $experience->client_name = strip_tags($request->input('clientName'));
+            $experience->project_title = strip_tags($request->input('projectTitle'));
+            // $experience->description = $request->input('desc');
+            $experience->description = strip_tags($request->input('desc'));
+            $experience->highlights = strip_tags($request->input('projectHighlights'));
             $experience->project_size = $request->input('projectSize');
             $experience->project_size_currency = $request->input('projectSizeCurrency');
             $experience->project_duration_in_year = $request->input('projectDurationInYear');
@@ -340,7 +429,8 @@ class ServiceProviderController extends Controller
 
             return redirect()->route('addCompany')->with('success', 'Experience added successfully');
         } catch (\Exception $e) {
-            return redirect()->route('addCompany')->with('error', 'Error: ' . $e->getMessage());
+             return redirect()->route('addCompany')->with('error', 'Error: ' . $e->getMessage());
+          
         }
     }
     public function updateExp(Request $request, $expId)
@@ -353,8 +443,8 @@ class ServiceProviderController extends Controller
             'highlights' => 'required|string',
             'project_size' => 'required|numeric',
             'project_size_currency' => 'required|string',
-            'project_duration_in_year' => 'required|integer|min:0|max:11',
-            'project_duration_in_month' => 'required|integer|min:0|max:30',
+            'project_duration_in_year' => 'required|numeric',
+            'project_duration_in_month' => 'required|numeric|min:0|max:30',
         ];
 
         // Validate the request
@@ -365,6 +455,13 @@ class ServiceProviderController extends Controller
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
         }
+
+        // Use strip_tags to remove HTML and PHP tags from string fields
+        $requestData['client_name'] = strip_tags($requestData['client_name']);
+        $requestData['project_title'] = strip_tags($requestData['project_title']);
+        $requestData['description'] = strip_tags($requestData['description']);
+        $requestData['highlights'] = strip_tags($requestData['highlights']);
+        
         // Check if "project_size" is an array and convert it to a string
         if (is_array($requestData['project_size'])) {
             // Assuming the array contains a date string

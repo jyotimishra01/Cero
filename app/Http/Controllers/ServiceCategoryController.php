@@ -6,13 +6,14 @@ use Illuminate\Http\Request;
 use App\Models\ServiceCategory;
 use App\Models\UserService;
 use Illuminate\Support\Facades\Auth;
+use Validator;
 
 class ServiceCategoryController extends Controller
 {
     
     public function addServices(Request $request)
     {
-        $request->validate([
+        $rules = [
             'service_desc' => 'required|string|max:255',
             'serviceDesc' => 'required|string|min:10|max:400',
             'parent_id' => 'required|numeric',
@@ -21,12 +22,18 @@ class ServiceCategoryController extends Controller
             'other_subcategory' => 'nullable|string|max:255',
             'billing_type' => 'required|string',
             'company_id' => 'required|numeric',
-        ]);
+        ];
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            session(['step' => 2]);
+            return redirect()->route('addCompany')->withErrors($validator, 'addServices')->withInput();
+        }
         $companyId = session('company_id');
         $user = Auth::user();
         $userService = new UserService();
-        $userService->service_name = $request->input('service_desc');
-        $userService->description = $request->input('serviceDesc');
+        $userService->service_name = strip_tags($request->input('service_desc'));
+        $userService->description =strip_tags($request->input('serviceDesc'));
         $userService->service_category_id  = $request->input('parent_id');
         if ($request->hasFile('service_certifications')) {
             $file = $request->file('service_certifications');

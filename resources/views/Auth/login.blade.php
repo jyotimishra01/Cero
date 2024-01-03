@@ -18,6 +18,7 @@
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css">
     <link href="{{'assets/css/sweetalert2.min.css'}}" rel="stylesheet" type="text/css">
     <link href="{{'assets/css/style.bundle.css'}}" rel="stylesheet" type="text/css">
+    <link href="assets/css/style.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         /* Custom class for full-width alert */
@@ -68,7 +69,7 @@
                                     // Display SweetAlert when the page loads
                                     document.addEventListener('DOMContentLoaded', function() {
                                         Swal.fire({
-                                            title: 'Validation Error!',
+                                            title: '',
                                             html: '<ul class="list-unstyled mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>',
                                             icon: 'warning',
                                             confirmButtonText: 'OK'
@@ -79,18 +80,18 @@
 
 
                                 <div class="fv-row mb-8 fv-plugins-icon-container">
-                                    <input type="text" placeholder="Email" name="email" id="email" value="{{ old('email') }}" autocomplete="off" class="form-control bg-transparent">
+                                    <input type="text"  placeholder="Email" name="email" id="email" value="{{ old('email') }}" autocomplete="off" class="form-control bg-transparent white-placeholder">
                                     <div class="fv-plugins-message-container invalid-feedback"></div>
 
                                 </div>
                                 <div class="fv-row mb-3 fv-plugins-icon-container">
-                                    <input type="password" placeholder="Password" name="password" value="{{ old('password') }}" id="password" autocomplete="off" class="form-control bg-transparent">
+                                    <input type="password" placeholder="Password" name="password" value="{{ old('password') }}" id="password" autocomplete="off" class="form-control bg-transparent white-placeholder">
                                     <div class="fv-plugins-message-container invalid-feedback"></div>
 
                                 </div>
                                 <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
                                     <div></div>
-                                    <a href="../../demo1/dist/authentication/layouts/overlay/reset-password.html" class="link-primary">Forgot Password ?</a>
+                                    <!-- <a href="../../demo1/dist/authentication/layouts/overlay/reset-password.html" class="link-primary">Forgot Password ?</a> -->
                                 </div>
                                 <div class="d-grid mb-10">
                                     <button type="submit" id="kt_sign_in_submit" class="btn btn-success">
@@ -101,8 +102,8 @@
                                     </button>
                                 </div>
 
-                                <div class="text-gray-500 text-center fw-semibold fs-6">Not a Member yet?
-                                    Sign Up As : <a href="{{'serviceProvider'}}" class="link-primary">Service Provider</a> | <a href="{{'buyer'}}" class="link-primary">Buyer</a></div>
+                                <div class="text-gray-500 text-center fw-semibold fs-6  white-placeholder"><span style="color:white;">Not a Member yet?
+                                    Sign Up As :</span> <a href="{{'serviceProvider'}}" class="link-primary">Service Provider</a> | <a href="{{'buyer'}}" class="link-primary">Buyer</a></div>
                             </form>
                         </div>
                     </div>

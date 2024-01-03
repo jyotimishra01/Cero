@@ -1,18 +1,18 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\UserProduct;
 use App\Models\ProductCategory;
+use Validator;
 
 class ProductCategoryController extends Controller
 {
     public function addProducts(Request $request)
     {
 
-        $request->validate([
+        $rules = [
             'product_desc' => 'required|string|max:255',
             'description' => 'required|string|min:10|max:400',
             'parent_id' => 'required|numeric',
@@ -20,11 +20,17 @@ class ProductCategoryController extends Controller
             'other_productsubcategory' => 'nullable|string|max:255',
             'tentative_cost' => 'required|string',
             'company_id' => 'required|numeric',
-        ]);
+        ];
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            session(['step' => 2]);
+            return redirect()->route('addCompany')->withErrors($validator, 'addProducts')->withInput();
+        }
         $user = Auth::user();
         $userProduct = new UserProduct();
-        $userProduct->product_name = $request->input('product_desc');
-        $userProduct->description = $request->input('description');
+        $userProduct->product_name = strip_tags($request->input('product_desc'));
+        $userProduct->description = strip_tags($request->input('description'));
         $userProduct->product_category_id  = $request->input('parent_id');
         if ($request->hasFile('certifications')) {
             $file = $request->file('certifications');

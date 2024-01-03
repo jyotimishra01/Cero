@@ -58,12 +58,18 @@ class LoginController extends Controller
     }
     public function login(Request $request)
     {
+        $messages = [
+            'email.required' => 'The email field is required.',
+            'email.email' => 'Please enter a valid email address.',
+            'password.required' => 'The password field is required.',
+            'password.regex' => 'Passowrd is not correct',
+        ];
+    
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/'],
-
-        ]);
-
+        ], $messages);
+    
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
 

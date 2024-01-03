@@ -4,23 +4,27 @@ const productsFields = document.getElementById('productsFields');
 const serviceRadio = document.querySelector('input[name="service_or_product"][value="services"]');
 const productRadio = document.querySelector('input[name="service_or_product"][value="products"]');
 
+function toggleFields() {
+    if (serviceRadio.checked) {
+        document.getElementById('formTypeAddServices').value = 'services';
+        servicesFields.style.display = 'block';
+        productsFields.style.display = 'none';
+    } else if (productRadio.checked) {
+        document.getElementById('formTypeAddProducts').value = 'products';
+        servicesFields.style.display = 'none';
+        productsFields.style.display = 'block';
+    }
+}
+
 if (serviceRadio !== null) {
-    serviceRadio.addEventListener('change', () => {
-        if (serviceRadio.checked) {
-            servicesFields.style.display = 'block';
-            productsFields.style.display = 'none';
-        }
-    });
+    serviceRadio.addEventListener('change', toggleFields);
 }
 
 if (productRadio !== null) {
-    productRadio.addEventListener('change', () => {
-        if (productRadio.checked) {
-            productsFields.style.display = 'block';
-            servicesFields.style.display = 'none';
-        }
-    });
+    productRadio.addEventListener('change', toggleFields);
 }
+
+toggleFields();
 
 // Service drop down selection
 document.addEventListener("DOMContentLoaded", function () {
@@ -30,10 +34,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const otherSubcategoryInputContainer = document.getElementById("otherSubcategoryInputContainer");
     const otherSubcategoryInput = document.getElementById("otherSubcategoryInput");
-    if(subcategoryDropdown !== null){
+    if (subcategoryDropdown !== null) {
         subcategoryDropdown.addEventListener("change", function () {
             const selectedSubcategoryId = this.value;
-    
+
             if (selectedSubcategoryId === "100") {
                 otherSubcategoryInputContainer.style.display = "block";
             } else {
@@ -42,22 +46,21 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-    if(categoryDropdown !== null)
-    {
+    if (categoryDropdown !== null) {
         categoryDropdown.addEventListener("change", function () {
             const selectedCategoryId = this.value;
-    
+
             // Clear the subcategory dropdown
             subcategoryDropdown.innerHTML = '';
-    
+
             if (selectedCategoryId) {
                 // Fetch subcategories based on the selected category via AJAX
                 fetch(`/sevice-categories/${selectedCategoryId}`)
                     .then(response => response.json())
                     .then(data => {
                         data.forEach(subcategory => {
-    
-    
+
+
                             subcategoryDropdown.innerHTML += `<option value="${subcategory.service_id}">${subcategory.service_desc}</option>`;
                         });
                         subcategoryDropdown.innerHTML += '<option value="100">Other</option>';
@@ -80,10 +83,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const otherSubcategoryInputContainer = document.getElementById("otherSubProductcategoryInputContainer");
     const otherSubcategoryInput = document.getElementById("otherProductSubcategoryInput");
-    if(subcategoryDropdown !== null){
+    if (subcategoryDropdown !== null) {
         subcategoryDropdown.addEventListener("change", function () {
             const selectedSubcategoryId = this.value;
-    
+
             if (selectedSubcategoryId === "100") {
                 otherSubcategoryInputContainer.style.display = "block";
             } else {
@@ -92,19 +95,19 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-    if(categoryDropdown !== null){
+    if (categoryDropdown !== null) {
         categoryDropdown.addEventListener("change", function () {
             const selectedCategoryId = this.value;
             // Clear the subcategory dropdown
             subcategoryDropdown.innerHTML = '';
-    
+
             if (selectedCategoryId) {
                 // Fetch subcategories based on the selected category via AJAX
                 fetch(`/get-subcategories/${selectedCategoryId}`)
                     .then(response => response.json())
                     .then(data => {
                         data.forEach(subcategory => {
-    
+
                             subcategoryDropdown.innerHTML += `<option value="${subcategory.product_id}">${subcategory.product_desc}</option>`;
                         });
                         subcategoryDropdown.innerHTML += '<option value="100">Other</option>';
@@ -242,22 +245,48 @@ $(document).on('click', '#update-button', function (e) {
                 icon: 'success',
                 title: 'Success',
                 text: jsonObj.message,
-            });
 
+            }).then(function () {
+                // Close the Swal modal
+                Swal.close();
+                $('#kt_modal_1').modal('hide'); // Hide the modal
+                location.reload();
+            });
             // return false;
         },
         error: function (data) {
             var jsonObj = JSON.parse(JSON.stringify(data));
+
+            console.log('errormessage', jsonObj);
+
+            try {
+                errorMessage = parseErrorMessages(data.responseText);
+            } catch (error) {
+                errorMessage = "An unexpected error occurred.";
+            }
             Swal.fire({
                 icon: 'error',
                 title: 'Error',
-                text: jsonObj.message,
+                text: errorMessage,
             });
             // return false;                 
         }
     });
     // return false;
 });
+function parseErrorMessages(responseText) {
+    var json = JSON.parse(responseText);
+    var errors = json.errors;
+
+    if (errors) {
+        var errorMessages = Object.values(errors).flat().join(', ');
+        return errorMessages;
+    } else {
+        return json.message || "An unexpected error occurred.";
+    }
+}
+
+
 
 
 function resendOTP() {
@@ -1353,7 +1382,7 @@ function fetchQuestions3(selectedTopicId) {
             }
         });
     }
-   
+
     $('#surveyForm').submit(function (event) {
         var token = $("meta[name='csrf-token']").attr('content');
         event.preventDefault();
@@ -1426,8 +1455,8 @@ function fetchQuestions3(selectedTopicId) {
             questionData.companyFleet = $(this).find('input[name="companyFleet"]').val();
             formData.push(questionData);
         });
-        
-            // Send the structured form data to the server
+
+        // Send the structured form data to the server
         $.ajax({
             url: '/submit-answer',
             headers: {
@@ -1448,16 +1477,16 @@ function fetchQuestions3(selectedTopicId) {
                 console.log(error);
             }
         });
-        
 
-        
+
+
     });
 
 }
 
-$(document).ready(function() {
+$(document).ready(function () {
     var token = $("meta[name='csrf-token']").attr('content');
-    $('#surveyForm').on('change', ':input', function() {
+    $('#surveyForm').on('change', ':input', function () {
         formData = formDataGet();
         $.ajax({
             url: '/submit-answer',
@@ -1476,7 +1505,7 @@ $(document).ready(function() {
     });
 });
 
-function formDataGet(){
+function formDataGet() {
     var formData = [];
     // Loop through each question card
     $('.question-card').each(function () {
@@ -1577,9 +1606,70 @@ function getTextBoxValue(question, key) {
 }
 
 
+document.getElementById('logoInput').addEventListener('change', function(event) {
+    var file = event.target.files[0];
+    var reader = new FileReader();
+
+    reader.onload = function(event) {
+        var logoPreview = document.getElementById('logoPreview');
+        logoPreview.innerHTML = ''; // Clear previous content
+
+        var img = document.createElement('img');
+        img.src = event.target.result;
+        img.alt = 'Company Logo';
+        img.style.maxWidth = '100px';
+        img.style.maxHeight = '100px';
+        img.style.marginRight = '10px';
+
+        logoPreview.appendChild(img);
+    };
+
+    reader.readAsDataURL(file);
+});
 
 
+document.getElementById('panInput').addEventListener('change', function(event) {
+    var file = event.target.files[0];
+    var reader = new FileReader();
 
+    reader.onload = function(event) {
+        var logoPreview = document.getElementById('panPreview');
+        logoPreview.innerHTML = ''; // Clear previous content
+
+        var img = document.createElement('img');
+        img.src = event.target.result;
+        img.alt = 'Company Pan';
+        img.style.maxWidth = '100px';
+        img.style.maxHeight = '100px';
+        img.style.marginRight = '10px';
+
+        logoPreview.appendChild(img);
+    };
+
+    reader.readAsDataURL(file);
+});
+
+function allowNumbers(event) {
+    const keyCode = event.keyCode || event.which;
+    const allowedKeys = /[0-9]/;
+    const inputValue = String.fromCharCode(keyCode);
+
+    if (!allowedKeys.test(inputValue)) {
+        event.preventDefault();
+        return false;
+    }
+    return true;
+}
+function handlePaste(event) {
+    const pastedText = (event.clipboardData || window.clipboardData).getData('text');
+    const regex = /^[0-9]+$/;
+
+    if (!regex.test(pastedText)) {
+        event.preventDefault();
+        return false;
+    }
+    return true;
+}
 
 
 
